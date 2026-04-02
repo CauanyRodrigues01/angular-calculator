@@ -1,0 +1,29 @@
+<div class="container">
+    <div class="form-box">
+        <form #frm="ngForm" (ngSubmit)="calculateResult()">
+            <h2>Calculator</h2>
+            <label for="number1">Number 1:</label>
+            <input type="number" name="number1" id="number1" [(ngModel)]="number1">
+
+            <label for="number2">Number 2:</label>
+            <input type="number" name="number2" id="number2" [(ngModel)]="number2">
+
+            <button type="submit">Sum</button>
+        </form>
+
+        <div class="result-display" *ngIf="result">
+            <p>Your result is below:</p>
+        </div>
+
+        @if(result) {
+            <div class="result-display">
+                <p>Result: <span id="result"> {{ result }}</span></p>
+            </div>
+        } @else {
+            <div class="result-display">
+                <p>Your result will appear here.</p>
+            </div>
+        }
+
+    </div>
+</div>
